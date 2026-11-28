@@ -1,0 +1,2102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRUSTI Property Management | Ottawa &amp; Gatineau</title>
+  <meta name="description" content="Professional property management for residential properties in Ottawa and Gatineau. Built on trust." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #FAF6F1;
+      --bg-card: #F6F2EC;
+      --bg-white: #FFFFFF;
+      --navy: #151E2D;
+      --navy-hover: #222F45;
+      --slate: #4A515E;
+      --muted: #6E7480;
+      --amber: #F59E0B;
+      --amber-dark: #D97706;
+      --border: #E5DFD6;
+      --shadow-sm: 0 8px 24px rgba(21, 30, 45, 0.04);
+      --shadow-md: 0 18px 42px rgba(21, 30, 45, 0.08);
+      --shadow-lg: 0 24px 60px rgba(21, 30, 45, 0.12);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 9999px;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background-color: var(--bg-cream);
+      color: var(--navy);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.6;
+    }
+
+    /* Subtle architectural ribbon watermark */
+    .ribbon-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.55;
+      background-image: url("data:image/svg+xml,%3Csvg width='1440' height='1200' viewBox='0 0 1440 1200' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M-120 220 C 260 -120, 620 480, 980 120 C 1220 -110, 1440 140, 1620 40' stroke='%23EFE8DF' stroke-width='44' fill='none'/%3E%3Cpath d='M-120 480 C 310 120, 680 760, 1080 380 C 1310 160, 1480 390, 1620 290' stroke='%23EFE8DF' stroke-width='44' fill='none'/%3E%3Cpath d='M-120 790 C 340 420, 720 1040, 1140 660 C 1360 460, 1500 660, 1620 560' stroke='%23EFE8DF' stroke-width='44' fill='none'/%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: center top;
+    }
+
+    main, header, section, footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Typography helpers */
+    .serif-italic {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: 18px;
+    }
+
+    .eyebrow-line {
+      width: 34px;
+      height: 3px;
+      background-color: var(--amber);
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .eyebrow-line-dark {
+      width: 64px;
+      height: 1.5px;
+      background-color: var(--navy);
+      opacity: 0.55;
+      display: inline-block;
+    }
+
+    /* Sticky Navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 22px 0;
+      transition: all 0.4s var(--ease-out-expo);
+    }
+
+    .navbar.scrolled {
+      background: rgba(21, 30, 45, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 14px 0;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #FFFFFF;
+    }
+
+    .brand-text-wrap {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 1.45rem;
+      letter-spacing: 0.04em;
+      color: #FFFFFF;
+    }
+
+    .brand-sub {
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--amber);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.92);
+      text-decoration: none;
+      font-size: 0.94rem;
+      font-weight: 500;
+      position: relative;
+      padding: 4px 0;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--amber);
+      transition: width 0.3s var(--ease-out-expo);
+    }
+
+    .nav-links a:hover {
+      color: #FFFFFF;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .lang-pill {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: var(--radius-pill);
+      padding: 5px 14px;
+      gap: 8px;
+      background: rgba(21, 30, 45, 0.25);
+      backdrop-filter: blur(6px);
+    }
+
+    .lang-btn {
+      background: none;
+      border: none;
+      color: rgba(255, 255, 255, 0.65);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color 0.2s ease;
+      letter-spacing: 0.04em;
+    }
+
+    .lang-btn.active,
+    .lang-btn:hover {
+      color: #FFFFFF;
+    }
+
+    .lang-sep {
+      color: rgba(255, 255, 255, 0.35);
+      font-size: 0.8rem;
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: #FFFFFF;
+      cursor: pointer;
+      padding: 6px;
+    }
+
+    /* Full-Bleed Hero Section (No curved edges) */
+    .hero {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background-color: #1A2332;
+      border-radius: 0;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center right;
+      transform: scale(1.06);
+      animation: heroZoomOut 2.2s var(--ease-out-expo) forwards;
+      will-change: transform;
+    }
+
+    @keyframes heroZoomOut {
+      from { transform: scale(1.08); }
+      to { transform: scale(1.0); }
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        95deg,
+        rgba(17, 25, 38, 0.76) 0%,
+        rgba(21, 30, 45, 0.48) 48%,
+        rgba(21, 30, 45, 0.14) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 650px;
+      padding-top: 72px;
+      color: #FFFFFF;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.65rem, 5.2vw, 4.35rem);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin-bottom: 22px;
+      opacity: 0;
+      transform: translateY(28px);
+      animation: fadeSlideUp 0.95s var(--ease-out-expo) 0.15s forwards;
+    }
+
+    .hero h1 .serif-italic {
+      display: block;
+      font-size: clamp(2.85rem, 5.6vw, 4.7rem);
+      font-weight: 400;
+      margin-top: 2px;
+    }
+
+    .hero p {
+      font-size: clamp(1.02rem, 1.35vw, 1.18rem);
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 480px;
+      margin-bottom: 34px;
+      line-height: 1.55;
+      opacity: 0;
+      transform: translateY(24px);
+      animation: fadeSlideUp 0.95s var(--ease-out-expo) 0.32s forwards;
+    }
+
+    .btn-white {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background-color: #FFFFFF;
+      color: var(--navy);
+      padding: 15px 28px;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+      transition: transform 0.3s var(--ease-out-expo), box-shadow 0.3s ease, background-color 0.25s ease;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeSlideUp 0.95s var(--ease-out-expo) 0.48s forwards;
+    }
+
+    .btn-white svg {
+      transition: transform 0.3s var(--ease-out-expo);
+    }
+
+    .btn-white:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.25);
+      background-color: #FAF6F1;
+    }
+
+    .btn-white:hover svg {
+      transform: translateX(4px);
+    }
+
+    @keyframes fadeSlideUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Section 2: What We Do */
+    .services-section {
+      padding: 112px 0 96px;
+    }
+
+    .services-header {
+      max-width: 780px;
+      margin-bottom: 54px;
+    }
+
+    .section-title {
+      font-size: clamp(2.1rem, 3.8vw, 3.35rem);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      margin-bottom: 18px;
+    }
+
+    .section-subtitle {
+      font-size: 1.12rem;
+      color: var(--slate);
+      max-width: 620px;
+      line-height: 1.55;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .service-card {
+      background-color: var(--bg-card);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(229, 223, 214, 0.65);
+      transition: transform 0.45s var(--ease-out-expo), box-shadow 0.45s var(--ease-out-expo);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .service-img-wrap {
+      width: 100%;
+      height: 225px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .service-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s var(--ease-out-expo);
+    }
+
+    .service-card:hover .service-img-wrap img {
+      transform: scale(1.06);
+    }
+
+    .service-body {
+      padding: 0 28px 34px;
+      position: relative;
+      flex: 1;
+    }
+
+    .service-icon-box {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background-color: var(--bg-card);
+      box-shadow: 0 8px 20px rgba(21, 30, 45, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: -32px;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 2;
+      color: var(--navy);
+      transition: transform 0.35s var(--ease-out-expo), background-color 0.3s ease;
+    }
+
+    .service-card:hover .service-icon-box {
+      transform: translateY(-3px) scale(1.04);
+      background-color: #FFFFFF;
+    }
+
+    .service-body h3 {
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+
+    .service-body p {
+      font-size: 0.95rem;
+      color: var(--slate);
+      line-height: 1.62;
+    }
+
+    /* Section 3: Why Trusti */
+    .why-section {
+      padding: 84px 0 96px;
+    }
+
+    .why-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+      padding-bottom: 64px;
+    }
+
+    .why-left h2 {
+      font-size: clamp(2.3rem, 4vw, 3.6rem);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+    }
+
+    .why-left h2 .dot-amber {
+      color: var(--amber);
+    }
+
+    .why-right {
+      border-left: 1px solid var(--border);
+      padding-left: 48px;
+    }
+
+    .why-right p {
+      font-size: 1.05rem;
+      color: var(--slate);
+      line-height: 1.68;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 20px 0 54px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pillar-item {
+      padding: 12px 28px;
+      border-right: 1px solid var(--border);
+      transition: transform 0.35s var(--ease-out-expo);
+    }
+
+    .pillar-item:first-child {
+      padding-left: 0;
+    }
+
+    .pillar-item:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .pillar-item:hover {
+      transform: translateY(-4px);
+    }
+
+    .pillar-icon {
+      margin-bottom: 18px;
+      display: inline-block;
+    }
+
+    .pillar-item h3 {
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--navy);
+    }
+
+    .service-areas-bar {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding-top: 32px;
+      font-size: 0.96rem;
+      color: var(--slate);
+    }
+
+    .service-areas-bar svg {
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .service-areas-bar strong {
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    /* Section 4: Ready to Protect Your Property CTA */
+    .cta-section {
+      position: relative;
+      padding: 110px 0 120px;
+      overflow: hidden;
+    }
+
+    .cta-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .cta-content {
+      max-width: 540px;
+      z-index: 2;
+    }
+
+    .cta-content h2 {
+      font-size: clamp(2.4rem, 4.3vw, 3.85rem);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin-bottom: 20px;
+    }
+
+    .cta-content p {
+      font-size: 1.12rem;
+      color: var(--slate);
+      margin-bottom: 36px;
+      line-height: 1.6;
+    }
+
+    .btn-navy {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background-color: var(--navy);
+      color: #FFFFFF;
+      padding: 17px 34px;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 14px 30px rgba(21, 30, 45, 0.18);
+      transition: transform 0.3s var(--ease-out-expo), background-color 0.25s ease, box-shadow 0.3s ease;
+    }
+
+    .btn-navy svg {
+      transition: transform 0.3s var(--ease-out-expo);
+    }
+
+    .btn-navy:hover {
+      background-color: var(--navy-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 20px 38px rgba(21, 30, 45, 0.24);
+    }
+
+    .btn-navy:hover svg {
+      transform: translateX(4px);
+    }
+
+    .cta-visual {
+      position: relative;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .cta-visual img {
+      width: 100%;
+      max-width: 650px;
+      height: auto;
+      border-radius: var(--radius-lg);
+      mix-blend-mode: multiply;
+      object-fit: cover;
+      transition: transform 0.7s var(--ease-out-expo);
+    }
+
+    .cta-section:hover .cta-visual img {
+      transform: scale(1.02);
+    }
+
+    /* Section 5: Google Reviews & Testimonials */
+    .reviews-section {
+      padding: 96px 0 110px;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .reviews-left h2 {
+      font-size: clamp(2.2rem, 3.8vw, 3.35rem);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+
+    .reviews-left p {
+      font-size: 1.08rem;
+      color: var(--slate);
+      margin-bottom: 34px;
+      max-width: 420px;
+    }
+
+    .google-rating-summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+
+    .google-rating-divider {
+      width: 1px;
+      height: 36px;
+      background-color: var(--border);
+    }
+
+    .rating-score {
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1;
+    }
+
+    .stars-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--amber);
+    }
+
+    .review-count {
+      font-size: 0.98rem;
+      color: var(--slate);
+      font-weight: 500;
+    }
+
+    .btn-google-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 28px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--navy);
+      background: transparent;
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s var(--ease-out-expo);
+    }
+
+    .btn-google-outline:hover {
+      background-color: var(--navy);
+      color: #FFFFFF;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-google-outline svg.arrow {
+      transition: transform 0.3s var(--ease-out-expo);
+    }
+
+    .btn-google-outline:hover svg.arrow {
+      transform: translateX(4px);
+    }
+
+    /* Carousel Box */
+    .reviews-carousel-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .reviews-outer-card {
+      width: 100%;
+      background-color: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(229, 223, 214, 0.9);
+      border-radius: 28px;
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+      backdrop-filter: blur(8px);
+    }
+
+    .reviews-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .reviews-card-header h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .carousel-nav {
+      display: flex;
+      gap: 10px;
+    }
+
+    .carousel-arrow-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-card);
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .carousel-arrow-btn:hover {
+      background-color: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .review-slide-viewport {
+      overflow: hidden;
+      position: relative;
+    }
+
+    .review-slide-card {
+      background-color: #FFFFFF;
+      border-radius: 20px;
+      padding: 28px;
+      border: 1px solid rgba(229, 223, 214, 0.7);
+      box-shadow: 0 6px 20px rgba(21, 30, 45, 0.03);
+      transition: opacity 0.35s ease, transform 0.35s var(--ease-out-expo);
+    }
+
+    .review-slide-card.animating {
+      opacity: 0;
+      transform: translateX(14px);
+    }
+
+    .reviewer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .reviewer-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .reviewer-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: var(--navy);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .reviewer-name {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--navy);
+    }
+
+    .reviewer-role {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .review-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .review-date {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .review-quote {
+      font-size: 1rem;
+      color: var(--navy);
+      line-height: 1.62;
+    }
+
+    .carousel-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .dot-btn {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: none;
+      background-color: #DCD6CD;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .dot-btn.active {
+      background-color: var(--amber);
+      transform: scale(1.2);
+    }
+
+    /* Section 6: Contact Section */
+    .contact-section {
+      padding: 84px 0 120px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.82fr 1.05fr 1.13fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .contact-photo-wrap {
+      border-radius: 28px;
+      overflow: hidden;
+      height: 540px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .contact-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s var(--ease-out-expo);
+    }
+
+    .contact-photo-wrap:hover img {
+      transform: scale(1.04);
+    }
+
+    .contact-info-col {
+      padding-right: 16px;
+    }
+
+    .contact-info-col h2 {
+      font-size: clamp(2.2rem, 3.6vw, 3.25rem);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+
+    .contact-info-col h2 .dot-amber {
+      color: var(--amber);
+    }
+
+    .contact-lead {
+      font-size: 1rem;
+      color: var(--slate);
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+
+    .contact-methods {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .contact-method-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--navy);
+      font-weight: 500;
+      font-size: 1.02rem;
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    .contact-method-link:hover {
+      color: var(--amber-dark);
+      transform: translateX(3px);
+    }
+
+    .follow-label {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .social-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .social-links a {
+      color: var(--navy);
+      transition: color 0.25s ease, transform 0.25s ease;
+      display: inline-flex;
+    }
+
+    .social-links a:hover {
+      color: var(--amber);
+      transform: translateY(-2px);
+    }
+
+    /* Form Card */
+    .contact-form-card {
+      background-color: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(229, 223, 214, 0.9);
+      border-radius: 28px;
+      padding: 36px;
+      box-shadow: var(--shadow-md);
+      backdrop-filter: blur(10px);
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .form-group label span {
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid #DCD6CD;
+      background-color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--navy);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .form-control::placeholder {
+      color: #9CA3AF;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(21, 30, 45, 0.08);
+    }
+
+    textarea.form-control {
+      min-height: 112px;
+      resize: vertical;
+    }
+
+    .form-feedback {
+      margin-top: 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #15803D;
+      display: none;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 0;
+      color: var(--slate);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 26px;
+    }
+
+    .footer-links a {
+      color: var(--slate);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--navy);
+    }
+
+    /* Google Review Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(21, 30, 45, 0.6);
+      backdrop-filter: blur(6px);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-box {
+      background: #FFFFFF;
+      border-radius: 24px;
+      padding: 34px;
+      max-width: 460px;
+      width: 100%;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(20px) scale(0.97);
+      transition: transform 0.35s var(--ease-out-expo);
+    }
+
+    .modal-backdrop.open .modal-box {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .modal-close {
+      background: var(--bg-card);
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.1rem;
+      color: var(--navy);
+    }
+
+    .star-picker {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .star-pick-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--amber);
+      transition: transform 0.2s ease;
+    }
+
+    .star-pick-btn:hover {
+      transform: scale(1.18);
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.85s var(--ease-out-expo), transform 0.85s var(--ease-out-expo);
+      will-change: opacity, transform;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1080px) {
+      .contact-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .contact-photo-wrap {
+        display: none;
+      }
+      .pillars-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .pillar-item {
+        padding: 16px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+    }
+
+    @media (max-width: 880px) {
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 280px;
+        height: 100vh;
+        background: var(--navy);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 90px 32px 32px;
+        gap: 24px;
+        transition: right 0.4s var(--ease-out-expo);
+        box-shadow: -10px 0 30px rgba(0,0,0,0.25);
+      }
+      .nav-links.open {
+        right: 0;
+      }
+      .mobile-toggle {
+        display: block;
+        z-index: 101;
+      }
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+      .why-top {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .why-right {
+        border-left: none;
+        padding-left: 0;
+        border-top: 1px solid var(--border);
+        padding-top: 24px;
+      }
+      .cta-grid,
+      .reviews-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ribbon-bg" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand-logo" aria-label="TRUSTI Property Management Home">
+        <!-- Custom TRUSTI Roof & Bars Mark -->
+        <svg width="42" height="38" viewBox="0 0 46 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 22V8L13 5V20L8 22Z" fill="#F59E0B"/>
+          <path d="M15 19V3L20 6V17L15 19Z" fill="#84CC16"/>
+          <path d="M22 18V9L27 12V20L22 18Z" fill="#22C55E"/>
+          <path d="M3 28L18 16L34 28H28L18 20L9 28H3Z" fill="#FFFFFF"/>
+          <rect x="15.5" y="23.5" width="2.2" height="2.2" fill="#FFFFFF"/>
+          <rect x="18.7" y="23.5" width="2.2" height="2.2" fill="#FFFFFF"/>
+          <rect x="15.5" y="26.5" width="2.2" height="2.2" fill="#FFFFFF"/>
+          <rect x="18.7" y="26.5" width="2.2" height="2.2" fill="#FFFFFF"/>
+        </svg>
+        <div class="brand-text-wrap">
+          <span class="brand-title">TRUSTI</span>
+          <span class="brand-sub" data-i18n="brandSub">PROPERTY MANAGEMENT</span>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home" data-i18n="navHome">Home</a></li>
+          <li><a href="#services" data-i18n="navServices">Services</a></li>
+          <li><a href="#why-trusti" data-i18n="navPricing">Pricing</a></li>
+          <li><a href="#reviews" data-i18n="navAbout">About</a></li>
+          <li><a href="#contact" data-i18n="navContact">Contact</a></li>
+          <li>
+            <div class="lang-pill" role="group" aria-label="Language switcher">
+              <button type="button" class="lang-btn active" id="btnEn">EN</button>
+              <span class="lang-sep">|</span>
+              <button type="button" class="lang-btn" id="btnFr">FR</button>
+            </div>
+          </li>
+        </ul>
+      </nav>
+
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Full-Bleed Hero Section -->
+    <section class="hero" id="home">
+      <img src="assets/hero-building.jpg" alt="Modern residential building managed by Trusti in Ottawa and Gatineau" class="hero-bg" />
+      <div class="hero-overlay"></div>
+      <div class="container">
+        <div class="hero-content">
+          <h1>
+            <span data-i18n="heroLine1">Property management</span>
+            <span class="serif-italic" data-i18n="heroLine2">built on trust.</span>
+          </h1>
+          <p data-i18n="heroSubtitle">
+            Professional property management for residential properties in Ottawa and Gatineau.
+          </p>
+          <a href="#contact" class="btn-white">
+            <span data-i18n="heroCta">Schedule a call</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- What We Do Section -->
+    <section class="services-section" id="services">
+      <div class="container">
+        <div class="services-header reveal">
+          <div class="eyebrow">
+            <span data-i18n="whatWeDoEyebrow">WHAT WE DO</span>
+            <span class="eyebrow-line-dark"></span>
+          </div>
+          <h2 class="section-title">
+            <span data-i18n="whatWeDoTitle1">Full-service property management,</span><br />
+            <span class="serif-italic" data-i18n="whatWeDoTitle2">from listing to lease.</span>
+          </h2>
+          <p class="section-subtitle" data-i18n="whatWeDoDesc">
+            Professional marketing, tenant screening, rent collection, and clear owner reporting, all backed by local teams.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <!-- Card 1 -->
+          <article class="service-card reveal reveal-delay-1">
+            <div class="service-img-wrap">
+              <img src="assets/service-marketing.jpg" alt="Modern apartment balconies for marketing and screening" loading="lazy" />
+            </div>
+            <div class="service-body">
+              <div class="service-icon-box" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 11l18-5v12L3 14v-3z"></path>
+                  <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path>
+                </svg>
+              </div>
+              <h3 data-i18n="card1Title">Marketing &amp; screening</h3>
+              <p data-i18n="card1Desc">
+                Professional listings, targeted advertising, and thorough applicant screening to place reliable tenants.
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="service-card reveal reveal-delay-2">
+            <div class="service-img-wrap">
+              <img src="assets/service-rent.jpg" alt="Bright sunlit interior apartment space" loading="lazy" />
+            </div>
+            <div class="service-body">
+              <div class="service-icon-box" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="6" rx="8" ry="3"></ellipse>
+                  <path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6"></path>
+                  <path d="M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"></path>
+                </svg>
+              </div>
+              <h3 data-i18n="card2Title">Rent &amp; reporting</h3>
+              <p data-i18n="card2Desc">
+                Consistent rent collection, lease administration, and clear monthly financial reporting for owners.
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="service-card reveal reveal-delay-3">
+            <div class="service-img-wrap">
+              <img src="assets/service-maintenance.jpg" alt="Modern dark architectural facade maintenance" loading="lazy" />
+            </div>
+            <div class="service-body">
+              <div class="service-icon-box" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                </svg>
+              </div>
+              <h3 data-i18n="card3Title">Maintenance &amp; compliance</h3>
+              <p data-i18n="card3Desc">
+                Maintenance coordination, inspections, and lease compliance, so your property is always looked after.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Trusti Section -->
+    <section class="why-section" id="why-trusti">
+      <div class="container">
+        <div class="why-top reveal">
+          <div class="why-left">
+            <div class="eyebrow">
+              <span class="eyebrow-line"></span>
+              <span data-i18n="whyEyebrow">WHY TRUSTI</span>
+            </div>
+            <h2>
+              <span data-i18n="whyTitle1">Local teams and</span><br />
+              <span class="serif-italic" data-i18n="whyTitle2">clear systems</span><span class="dot-amber">.</span>
+            </h2>
+          </div>
+          <div class="why-right">
+            <p data-i18n="whyDesc">
+              Trusti Property Management looks after residential and multi-unit properties across Ottawa and Gatineau. We combine local knowledge, connected systems, and clear communication, so owners always know what’s happening and tenants get responsive service, in English or French.
+            </p>
+          </div>
+        </div>
+
+        <div class="pillars-grid reveal">
+          <div class="pillar-item">
+            <div class="pillar-icon">
+              <svg width="34" height="34" viewBox="0 0 32 32" fill="none">
+                <rect x="4" y="18" width="5" height="9" rx="1" stroke="#151E2D" stroke-width="2"/>
+                <rect x="13" y="13" width="5" height="14" rx="1" stroke="#151E2D" stroke-width="2"/>
+                <rect x="22" y="7" width="5" height="20" rx="1" stroke="#F59E0B" stroke-width="2"/>
+              </svg>
+            </div>
+            <h3 data-i18n="pillar1">Maximize<br />Occupancy Rates</h3>
+          </div>
+
+          <div class="pillar-item">
+            <div class="pillar-icon">
+              <svg width="34" height="34" viewBox="0 0 32 32" fill="none">
+                <circle cx="12" cy="11" r="4.5" stroke="#151E2D" stroke-width="2"/>
+                <path d="M5 26c0-4 3.2-7 7-7s7 3 7 7" stroke="#151E2D" stroke-width="2" stroke-linecap="round"/>
+                <path d="M18.5 8.5a4 4 0 1 1 0 7.5" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/>
+                <path d="M21 19.5c3.2.6 5.5 3.2 5.5 6.5" stroke="#151E2D" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 data-i18n="pillar2">Reduce<br />Tenant Turnover</h3>
+          </div>
+
+          <div class="pillar-item">
+            <div class="pillar-icon">
+              <svg width="34" height="34" viewBox="0 0 32 32" fill="none">
+                <ellipse cx="12" cy="14" rx="6" ry="2.5" stroke="#151E2D" stroke-width="2"/>
+                <path d="M6 14v5c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5v-5" stroke="#151E2D" stroke-width="2"/>
+                <path d="M6 19v5c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5v-5" stroke="#151E2D" stroke-width="2"/>
+                <ellipse cx="20" cy="9" rx="6" ry="2.5" stroke="#F59E0B" stroke-width="2"/>
+                <path d="M26 9v10c0 1.2-2.1 2.2-5 2.4" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 data-i18n="pillar3">Increase<br />Rental Income</h3>
+          </div>
+
+          <div class="pillar-item">
+            <div class="pillar-icon">
+              <svg width="34" height="34" viewBox="0 0 32 32" fill="none">
+                <path d="M16 4L6 8.5v7.2c0 6.3 4.3 12.1 10 13.8 5.7-1.7 10-7.5 10-13.8V8.5L16 4z" stroke="#151E2D" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M11.5 16.5l3 3 6-6" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 data-i18n="pillar4">Protect<br />Your Investment</h3>
+          </div>
+        </div>
+
+        <div class="service-areas-bar reveal">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="#F59E0B">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+          </svg>
+          <p>
+            <strong data-i18n="serviceAreasLabel">Service areas:</strong>
+            <span data-i18n="serviceAreasList">ByWard Market, Centretown, The Glebe, Barrhaven, Kanata, Orléans, Rockcliffe Park, Gatineau, Hull, Aylmer, and neighbourhoods across the National Capital Region.</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ready to Protect Your Property CTA -->
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-grid">
+          <div class="cta-content reveal">
+            <div class="eyebrow">
+              <span class="eyebrow-line"></span>
+            </div>
+            <h2>
+              <span data-i18n="ctaTitle1">Ready to protect</span><br />
+              <span class="serif-italic" data-i18n="ctaTitle2">your property?</span>
+            </h2>
+            <p data-i18n="ctaDesc">
+              Tell us about your property and we’ll put together a free rental estimate.
+            </p>
+            <a href="#contact" class="btn-navy">
+              <span data-i18n="ctaBtn">Get in touch</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </div>
+          <div class="cta-visual reveal reveal-delay-1">
+            <img src="assets/cta-building.jpg" alt="Modern architectural building exterior" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Google Reviews & Client Testimonials Section -->
+    <section class="reviews-section" id="reviews">
+      <div class="container">
+        <div class="reviews-grid">
+          <!-- Left Side -->
+          <div class="reviews-left reveal">
+            <div class="eyebrow">
+              <span class="eyebrow-line"></span>
+              <span data-i18n="reviewsEyebrow">REVIEWS</span>
+            </div>
+            <h2>
+              <span data-i18n="reviewsTitle1">See what clients say about us</span>
+              <span class="serif-italic" data-i18n="reviewsTitle2">on Google</span>
+            </h2>
+            <p data-i18n="reviewsDesc">
+              Read real reviews from owners and tenants we work with.
+            </p>
+
+            <div class="google-rating-summary">
+              <!-- Official Multicolor Google G -->
+              <svg width="36" height="36" viewBox="0 0 48 48">
+                <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+              </svg>
+              <span class="google-rating-divider"></span>
+              <span class="rating-score">5.0</span>
+              <div class="stars-row" aria-label="5 out of 5 stars">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <span class="review-count" id="totalReviewCount">(3)</span>
+            </div>
+
+            <div>
+              <button type="button" class="btn-google-outline" id="openReviewModalBtn">
+                <svg width="22" height="22" viewBox="0 0 48 48">
+                  <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                  <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                  <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                  <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+                </svg>
+                <span data-i18n="reviewUsBtn">Review us on Google</span>
+                <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Side Carousel -->
+          <div class="reviews-carousel-wrapper reveal reveal-delay-1">
+            <div class="reviews-outer-card" id="reviewSwipeArea">
+              <div class="reviews-card-header">
+                <h3 data-i18n="customersSayTitle">What Our Customers Say</h3>
+                <div class="carousel-nav">
+                  <button type="button" class="carousel-arrow-btn" id="prevReviewBtn" aria-label="Previous Review">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                  </button>
+                  <button type="button" class="carousel-arrow-btn" id="nextReviewBtn" aria-label="Next Review">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="review-slide-viewport">
+                <div class="review-slide-card" id="reviewCard">
+                  <div class="reviewer-top">
+                    <div class="reviewer-info">
+                      <div class="reviewer-avatar" id="reviewerInitial">J</div>
+                      <div>
+                        <div class="reviewer-name" id="reviewerName">John M.</div>
+                        <div class="reviewer-role" id="reviewerRole">Property Owner</div>
+                      </div>
+                    </div>
+                    <svg width="24" height="24" viewBox="0 0 48 48" aria-label="Google Review">
+                      <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                      <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                      <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                      <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+                    </svg>
+                  </div>
+
+                  <div class="review-meta">
+                    <div class="stars-row">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </div>
+                    <span class="review-date" id="reviewDate">2 months ago</span>
+                  </div>
+
+                  <p class="review-quote" id="reviewText">
+                    Trusti has been great to work with. They’re responsive, professional, and make managing my property completely stress-free.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="carousel-dots" id="carouselDots" role="tablist">
+              <button type="button" class="dot-btn active" data-index="0" aria-label="Review 1"></button>
+              <button type="button" class="dot-btn" data-index="1" aria-label="Review 2"></button>
+              <button type="button" class="dot-btn" data-index="2" aria-label="Review 3"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <!-- Left Photo -->
+          <div class="contact-photo-wrap reveal">
+            <img src="assets/contact-building.jpg" alt="Sunset architectural glass building" loading="lazy" />
+          </div>
+
+          <!-- Center Info -->
+          <div class="contact-info-col reveal reveal-delay-1">
+            <div class="eyebrow">
+              <span class="eyebrow-line"></span>
+              <span data-i18n="contactEyebrow">CONTACT</span>
+            </div>
+            <h2>
+              <span data-i18n="contactTitle1">Start the</span><br />
+              <span class="serif-italic" data-i18n="contactTitle2">Conversation</span><span class="dot-amber">.</span>
+            </h2>
+            <p class="contact-lead" data-i18n="contactDesc">
+              Tell us about your property or your rental needs, and we’ll follow up shortly.
+            </p>
+
+            <div class="contact-methods">
+              <a href="tel:613-769-7755" class="contact-method-link">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                <span>613-769-7755</span>
+              </a>
+              <a href="mailto:info@trustipm.com" class="contact-method-link">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+                <span>info@trustipm.com</span>
+              </a>
+            </div>
+
+            <span class="follow-label" data-i18n="followLabel">Follow</span>
+            <div class="social-links">
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </a>
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                  <rect x="2" y="9" width="4" height="12"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+              </a>
+              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Form Card -->
+          <div class="contact-form-card reveal reveal-delay-2">
+            <form id="inquiryForm">
+              <div class="form-group">
+                <label for="inputName" data-i18n="formNameLabel">Name</label>
+                <input type="text" id="inputName" class="form-control" placeholder="Your name" data-i18n-placeholder="formNamePh" required />
+              </div>
+
+              <div class="form-group">
+                <label for="inputEmail" data-i18n="formEmailLabel">Email</label>
+                <input type="email" id="inputEmail" class="form-control" placeholder="Your email" data-i18n-placeholder="formEmailPh" required />
+              </div>
+
+              <div class="form-group">
+                <label for="inputPhone">
+                  <span data-i18n="formPhoneLabel" style="font-weight:700;color:var(--navy);">Phone</span>
+                  <span data-i18n="formOptional">(optional)</span>
+                </label>
+                <input type="tel" id="inputPhone" class="form-control" placeholder="Your phone number" data-i18n-placeholder="formPhonePh" />
+              </div>
+
+              <div class="form-group">
+                <label for="inputMessage" data-i18n="formMsgLabel">How can we help?</label>
+                <textarea id="inputMessage" class="form-control" placeholder="Tell us about your property or rental needs..." data-i18n-placeholder="formMsgPh" required></textarea>
+              </div>
+
+              <button type="submit" class="btn-navy">
+                <span data-i18n="formSubmit">Send inquiry</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+              <p class="form-feedback" id="formFeedback" data-i18n="formSuccess">
+                Thank you! Your inquiry has been received. Our Ottawa/Gatineau team will follow up shortly.
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span>TRUSTI PROPERTY MANAGEMENT</span>
+      </div>
+      <div class="footer-links">
+        <a href="#home" data-i18n="navHome">Home</a>
+        <a href="#services" data-i18n="navServices">Services</a>
+        <a href="#why-trusti" data-i18n="navPricing">Pricing</a>
+        <a href="#reviews" data-i18n="navAbout">About</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
+      </div>
+      <div>&copy; <span id="yearSpan"></span> TRUSTI Property Management. Ottawa &amp; Gatineau.</div>
+    </div>
+  </footer>
+
+  <!-- Interactive Google Review Modal -->
+  <div class="modal-backdrop" id="reviewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modalTitle" style="font-size:1.25rem;font-weight:700;">Review TRUSTI on Google</h3>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="addReviewForm">
+        <div class="form-group">
+          <label>Your Rating</label>
+          <div class="star-picker">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#F59E0B"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#F59E0B"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#F59E0B"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#F59E0B"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#F59E0B"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="revName">Your Name</label>
+          <input type="text" id="revName" class="form-control" placeholder="e.g., Sarah L." required />
+        </div>
+        <div class="form-group">
+          <label for="revRole">Role</label>
+          <select id="revRole" class="form-control">
+            <option value="Property Owner">Property Owner</option>
+            <option value="Multi-Unit Investor">Multi-Unit Investor</option>
+            <option value="Tenant">Tenant</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="revComment">Your Experience</label>
+          <textarea id="revComment" class="form-control" placeholder="Share your experience working with Trusti..." required></textarea>
+        </div>
+        <button type="submit" class="btn-navy" style="width:100%;justify-content:center;">Post Google Review</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('yearSpan').textContent = new Date().getFullYear();
+
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 40) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    }, { passive: true });
+
+    // Mobile drawer
+    const mobileToggle = document.getElementById('mobileToggle');
+    const navLinks = document.getElementById('navLinks');
+    mobileToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    // IntersectionObserver Scroll Reveals
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+    revealEls.forEach(el => observer.observe(el));
+
+    // Google Reviews Carousel Data
+    let currentLang = 'en';
+    const reviewsData = [
+      {
+        initial: 'J',
+        name: 'John M.',
+        role: { en: 'Property Owner', fr: 'Propriétaire' },
+        date: { en: '2 months ago', fr: 'Il y a 2 mois' },
+        text: {
+          en: 'Trusti has been great to work with. They’re responsive, professional, and make managing my property completely stress-free.',
+          fr: 'Travailler avec Trusti a été formidable. Ils sont réactifs, professionnels et rendent la gestion de ma propriété totalement sans stress.'
+        }
+      },
+      {
+        initial: 'M',
+        name: 'Marie-Claire D.',
+        role: { en: 'Multi-Unit Owner, Gatineau', fr: 'Propriétaire multi-logements, Gatineau' },
+        date: { en: '1 month ago', fr: 'Il y a 1 mois' },
+        text: {
+          en: 'Seamless bilingual communication with both our tenants and our team. Monthly financial reports are crystal clear and always on time.',
+          fr: 'Communication bilingue fluide avec nos locataires et notre équipe. Les rapports financiers mensuels sont clairs et toujours à temps.'
+        }
+      },
+      {
+        initial: 'D',
+        name: 'David K.',
+        role: { en: 'Property Owner, Centretown', fr: 'Propriétaire, Centre-ville Ottawa' },
+        date: { en: '3 weeks ago', fr: 'Il y a 3 semaines' },
+        text: {
+          en: 'They filled our vacant unit within two weeks with thoroughly screened tenants and handled every detail from listing to lease signing.',
+          fr: 'Ils ont loué notre logement vacant en deux semaines avec des locataires soigneusement sélectionnés et ont géré chaque détail.'
+        }
+      }
+    ];
+
+    let activeReviewIndex = 0;
+    const reviewCard = document.getElementById('reviewCard');
+    const dotsContainer = document.getElementById('carouselDots');
+
+    function renderDots() {
+      dotsContainer.innerHTML = '';
+      reviewsData.forEach((_, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'dot-btn' + (idx === activeReviewIndex ? ' active' : '');
+        btn.setAttribute('aria-label', `Review ${idx + 1}`);
+        btn.addEventListener('click', () => goToReview(idx));
+        dotsContainer.appendChild(btn);
+      });
+      document.getElementById('totalReviewCount').textContent = `(${reviewsData.length})`;
+    }
+
+    function goToReview(index) {
+      activeReviewIndex = (index + reviewsData.length) % reviewsData.length;
+      const item = reviewsData[activeReviewIndex];
+      reviewCard.classList.add('animating');
+      setTimeout(() => {
+        document.getElementById('reviewerInitial').textContent = item.initial;
+        document.getElementById('reviewerName').textContent = item.name;
+        document.getElementById('reviewerRole').textContent = item.role[currentLang] || item.role.en;
+        document.getElementById('reviewDate').textContent = item.date[currentLang] || item.date.en;
+        document.getElementById('reviewText').textContent = item.text[currentLang] || item.text.en;
+        renderDots();
+        reviewCard.classList.remove('animating');
+      }, 180);
+    }
+
+    document.getElementById('prevReviewBtn').addEventListener('click', () => goToReview(activeReviewIndex - 1));
+    document.getElementById('nextReviewBtn').addEventListener('click', () => goToReview(activeReviewIndex + 1));
+
+    // Touch swipe for carousel
+    let touchStartX = 0;
+    const swipeArea = document.getElementById('reviewSwipeArea');
+    swipeArea.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    swipeArea.addEventListener('touchend', e => {
+      const diff = touchStartX - e.changedTouches[0].screenX;
+      if (Math.abs(diff) > 40) {
+        goToReview(diff > 0 ? activeReviewIndex + 1 : activeReviewIndex - 1);
+      }
+    }, { passive: true });
+
+    // Modal handling
+    const reviewModal = document.getElementById('reviewModal');
+    document.getElementById('openReviewModalBtn').addEventListener('click', () => reviewModal.classList.add('open'));
+    document.getElementById('closeModalBtn').addEventListener('click', () => reviewModal.classList.remove('open'));
+    reviewModal.addEventListener('click', (e) => {
+      if (e.target === reviewModal) reviewModal.classList.remove('open');
+    });
+
+    document.getElementById('addReviewForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('revName').value.trim();
+      const role = document.getElementById('revRole').value;
+      const comment = document.getElementById('revComment').value.trim();
+      if (!name || !comment) return;
+      reviewsData.unshift({
+        initial: name.charAt(0).toUpperCase(),
+        name,
+        role: { en: role, fr: role },
+        date: { en: 'Just now', fr: 'À l’instant' },
+        text: { en: comment, fr: comment }
+      });
+      goToReview(0);
+      e.target.reset();
+      reviewModal.classList.remove('open');
+    });
+
+    // Contact Form Submission
+    document.getElementById('inquiryForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fb = document.getElementById('formFeedback');
+      fb.style.display = 'block';
+      e.target.reset();
+      setTimeout(() => { fb.style.display = 'none'; }, 6000);
+    });
+
+    // Full Bilingual EN / FR Translations
+    const translations = {
+      en: {
+        brandSub: 'PROPERTY MANAGEMENT',
+        navHome: 'Home',
+        navServices: 'Services',
+        navPricing: 'Pricing',
+        navAbout: 'About',
+        navContact: 'Contact',
+        heroLine1: 'Property management',
+        heroLine2: 'built on trust.',
+        heroSubtitle: 'Professional property management for residential properties in Ottawa and Gatineau.',
+        heroCta: 'Schedule a call',
+        whatWeDoEyebrow: 'WHAT WE DO',
+        whatWeDoTitle1: 'Full-service property management,',
+        whatWeDoTitle2: 'from listing to lease.',
+        whatWeDoDesc: 'Professional marketing, tenant screening, rent collection, and clear owner reporting, all backed by local teams.',
+        card1Title: 'Marketing & screening',
+        card1Desc: 'Professional listings, targeted advertising, and thorough applicant screening to place reliable tenants.',
+        card2Title: 'Rent & reporting',
+        card2Desc: 'Consistent rent collection, lease administration, and clear monthly financial reporting for owners.',
+        card3Title: 'Maintenance & compliance',
+        card3Desc: 'Maintenance coordination, inspections, and lease compliance, so your property is always looked after.',
+        whyEyebrow: 'WHY TRUSTI',
+        whyTitle1: 'Local teams and',
+        whyTitle2: 'clear systems',
+        whyDesc: 'Trusti Property Management looks after residential and multi-unit properties across Ottawa and Gatineau. We combine local knowledge, connected systems, and clear communication, so owners always know what’s happening and tenants get responsive service, in English or French.',
+        pillar1: 'Maximize<br />Occupancy Rates',
+        pillar2: 'Reduce<br />Tenant Turnover',
+        pillar3: 'Increase<br />Rental Income',
+        pillar4: 'Protect<br />Your Investment',
+        serviceAreasLabel: 'Service areas:',
+        serviceAreasList: 'ByWard Market, Centretown, The Glebe, Barrhaven, Kanata, Orléans, Rockcliffe Park, Gatineau, Hull, Aylmer, and neighbourhoods across the National Capital Region.',
+        ctaTitle1: 'Ready to protect',
+        ctaTitle2: 'your property?',
+        ctaDesc: 'Tell us about your property and we’ll put together a free rental estimate.',
+        ctaBtn: 'Get in touch',
+        reviewsEyebrow: 'REVIEWS',
+        reviewsTitle1: 'See what clients say about us',
+        reviewsTitle2: 'on Google',
+        reviewsDesc: 'Read real reviews from owners and tenants we work with.',
+        reviewUsBtn: 'Review us on Google',
+        customersSayTitle: 'What Our Customers Say',
+        contactEyebrow: 'CONTACT',
+        contactTitle1: 'Start the',
+        contactTitle2: 'Conversation',
+        contactDesc: 'Tell us about your property or your rental needs, and we’ll follow up shortly.',
+        followLabel: 'Follow',
+        formNameLabel: 'Name',
+        formNamePh: 'Your name',
+        formEmailLabel: 'Email',
+        formEmailPh: 'Your email',
+        formPhoneLabel: 'Phone ',
+        formOptional: '(optional)',
+        formPhonePh: 'Your phone number',
+        formMsgLabel: 'How can we help?',
+        formMsgPh: 'Tell us about your property or rental needs...',
+        formSubmit: 'Send inquiry',
+        formSuccess: 'Thank you! Your inquiry has been received. Our Ottawa/Gatineau team will follow up shortly.'
+      },
+      fr: {
+        brandSub: 'GESTION IMMOBILIÈRE',
+        navHome: 'Accueil',
+        navServices: 'Services',
+        navPricing: 'Tarifs',
+        navAbout: 'À propos',
+        navContact: 'Contact',
+        heroLine1: 'La gestion immobilière',
+        heroLine2: 'fondée sur la confiance.',
+        heroSubtitle: 'Gestion immobilière professionnelle pour propriétés résidentielles à Ottawa et Gatineau.',
+        heroCta: 'Planifier un appel',
+        whatWeDoEyebrow: 'CE QUE NOUS FAISONS',
+        whatWeDoTitle1: 'Gestion immobilière clé en main,',
+        whatWeDoTitle2: 'de l’annonce au bail.',
+        whatWeDoDesc: 'Mise en marché professionnelle, sélection des locataires, perception des loyers et rapports mensuels clairs, appuyés par des équipes locales.',
+        card1Title: 'Marketing et sélection',
+        card1Desc: 'Annonces professionnelles, publicité ciblée et vérification rigoureuse des candidats pour placer des locataires fiables.',
+        card2Title: 'Loyers et rapports',
+        card2Desc: 'Perception régulière des loyers, administration des baux et rapports financiers mensuels clairs pour les propriétaires.',
+        card3Title: 'Entretien et conformité',
+        card3Desc: 'Coordination de l’entretien, inspections et conformité des baux afin que votre propriété soit toujours bien entretenue.',
+        whyEyebrow: 'POURQUOI TRUSTI',
+        whyTitle1: 'Des équipes locales et',
+        whyTitle2: 'des systèmes clairs',
+        whyDesc: 'Trusti Gestion Immobilière veille sur les propriétés résidentielles et multi-logements à Ottawa et Gatineau. Nous allions expertise locale, systèmes connectés et communication transparente en français et en anglais.',
+        pillar1: 'Maximiser les<br />taux d’occupation',
+        pillar2: 'Réduire le<br />roulement des locataires',
+        pillar3: 'Augmenter les<br />revenus locatifs',
+        pillar4: 'Protéger<br />votre investissement',
+        serviceAreasLabel: 'Secteurs desservis :',
+        serviceAreasList: 'Marché By, Centre-ville, Le Glebe, Barrhaven, Kanata, Orléans, Rockcliffe Park, Gatineau, Hull, Aylmer et les quartiers de la région de la capitale nationale.',
+        ctaTitle1: 'Prêt à protéger',
+        ctaTitle2: 'votre propriété ?',
+        ctaDesc: 'Parlez-nous de votre propriété et nous préparerons une estimation locative gratuite.',
+        ctaBtn: 'Nous contacter',
+        reviewsEyebrow: 'AVIS',
+        reviewsTitle1: 'Découvrez ce que nos clients disent',
+        reviewsTitle2: 'sur Google',
+        reviewsDesc: 'Lisez les avis authentiques des propriétaires et locataires avec qui nous travaillons.',
+        reviewUsBtn: 'Laisser un avis sur Google',
+        customersSayTitle: 'Ce que disent nos clients',
+        contactEyebrow: 'CONTACT',
+        contactTitle1: 'Commençons la',
+        contactTitle2: 'Conversation',
+        contactDesc: 'Parlez-nous de votre propriété ou de vos besoins locatifs et nous vous répondrons rapidement.',
+        followLabel: 'Suivez-nous',
+        formNameLabel: 'Nom',
+        formNamePh: 'Votre nom',
+        formEmailLabel: 'Courriel',
+        formEmailPh: 'Votre courriel',
+        formPhoneLabel: 'Téléphone ',
+        formOptional: '(optionnel)',
+        formPhonePh: 'Votre numéro de téléphone',
+        formMsgLabel: 'Comment pouvons-nous vous aider ?',
+        formMsgPh: 'Parlez-nous de votre propriété ou de vos besoins...',
+        formSubmit: 'Envoyer la demande',
+        formSuccess: 'Merci ! Votre demande a bien été reçue. Notre équipe d’Ottawa/Gatineau vous contactera sous peu.'
+      }
+    };
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.getElementById('btnEn').classList.toggle('active', lang === 'en');
+      document.getElementById('btnFr').classList.toggle('active', lang === 'fr');
+
+      const dict = translations[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key]) {
+          el.setAttribute('placeholder', dict[key]);
+        }
+      });
+
+      goToReview(activeReviewIndex);
+    }
+
+    document.getElementById('btnEn').addEventListener('click', () => setLanguage('en'));
+    document.getElementById('btnFr').addEventListener('click', () => setLanguage('fr'));
+
+    renderDots();
+  </script>
+</body>
+</html>
