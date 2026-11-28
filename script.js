@@ -31,17 +31,23 @@ languageButton?.addEventListener('click', () => {
   document.querySelector('#message').placeholder = placeholders.message;
 });
 
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('is-visible');
-      observer.unobserve(entry.target);
-    }
-  });
-}, {threshold: 0.12});
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {threshold: 0.12});
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+} else {
+  document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
+}
 
 document.querySelector('#year').textContent = new Date().getFullYear();
+const formNote = document.querySelector('#formNote');
+if (formNote) formNote.hidden = true;
 
 document.querySelector('#contactForm')?.addEventListener('submit', event => {
   event.preventDefault();
@@ -51,8 +57,12 @@ document.querySelector('#contactForm')?.addEventListener('submit', event => {
   const body = encodeURIComponent(
     `Name: ${data.get('name')}\nEmail: ${data.get('email')}\nPhone: ${data.get('phone') || 'Not provided'}\n\nHow can we help?\n${data.get('message') || 'Not provided'}`
   );
-  document.querySelector('#formNote').textContent = currentLanguage === 'fr'
-    ? 'Votre application de courriel va s’ouvrir avec votre demande.'
-    : 'Your email app will open with your inquiry ready to send.';
+  const note = document.querySelector('#formNote');
+  if (note) {
+    note.hidden = false;
+    note.textContent = currentLanguage === 'fr'
+      ? 'Votre application de courriel va s’ouvrir avec votre demande.'
+      : 'Your email app will open with your inquiry ready to send.';
+  }
   window.location.href = `mailto:info@trustipm.com?subject=${subject}&body=${body}`;
 });
