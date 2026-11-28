@@ -243,7 +243,7 @@
       padding: 6px;
     }
 
-    /* Full-Bleed Hero Section (No curved edges) */
+    /* Full-Bleed Hero Section */
     .hero {
       position: relative;
       width: 100%;
@@ -559,38 +559,39 @@
       font-weight: 700;
     }
 
-    /* Section 4: Ready to Protect Your Property CTA */
+    /* Section 4: Ready to Protect Your Property CTA (Full-bleed right-anchored architecture) */
     .cta-section {
       position: relative;
-      padding: 110px 0 120px;
+      min-height: 620px;
+      display: flex;
+      align-items: center;
+      padding: 110px 0;
       overflow: hidden;
     }
 
-    .cta-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      align-items: center;
-      gap: 40px;
-    }
-
-    .cta-content {
-      max-width: 540px;
+    .cta-section .container {
+      position: relative;
       z-index: 2;
     }
 
+    .cta-content {
+      max-width: 520px;
+    }
+
     .cta-content h2 {
-      font-size: clamp(2.4rem, 4.3vw, 3.85rem);
+      font-size: clamp(2.65rem, 4.8vw, 4.35rem);
       font-weight: 500;
-      line-height: 1.08;
+      line-height: 1.06;
       letter-spacing: -0.025em;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
     .cta-content p {
-      font-size: 1.12rem;
+      font-size: 1.2rem;
       color: var(--slate);
-      margin-bottom: 36px;
-      line-height: 1.6;
+      margin-bottom: 38px;
+      line-height: 1.55;
+      max-width: 460px;
     }
 
     .btn-navy {
@@ -599,10 +600,10 @@
       gap: 14px;
       background-color: var(--navy);
       color: #FFFFFF;
-      padding: 17px 34px;
+      padding: 18px 36px;
       border-radius: var(--radius-pill);
       font-weight: 600;
-      font-size: 1rem;
+      font-size: 1.02rem;
       text-decoration: none;
       border: none;
       cursor: pointer;
@@ -624,23 +625,40 @@
       transform: translateX(4px);
     }
 
-    .cta-visual {
-      position: relative;
+    /* Anchors building flush to right and bottom of viewport like desktop mockup */
+    .cta-visual-bleed {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 56vw;
+      max-width: 960px;
+      height: 100%;
       display: flex;
+      align-items: flex-end;
       justify-content: flex-end;
+      pointer-events: none;
+      z-index: 1;
     }
 
-    .cta-visual img {
+    .cta-visual-bleed img {
       width: 100%;
-      max-width: 650px;
       height: auto;
-      border-radius: var(--radius-lg);
-      mix-blend-mode: multiply;
-      object-fit: cover;
-      transition: transform 0.7s var(--ease-out-expo);
+      max-height: 100%;
+      object-fit: contain;
+      object-position: right bottom;
+      display: block;
+      mix-blend-mode: darken;
+      /* Dissolves top & left edges seamlessly into cream background with zero box */
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.4) 10%, black 24%),
+                          linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.5) 8%, black 20%);
+      -webkit-mask-composite: source-in;
+      mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.4) 10%, black 24%),
+                  linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.5) 8%, black 20%);
+      mask-composite: intersect;
+      transition: transform 0.8s var(--ease-out-expo);
     }
 
-    .cta-section:hover .cta-visual img {
+    .cta-section:hover .cta-visual-bleed img {
       transform: scale(1.02);
     }
 
@@ -1151,18 +1169,6 @@
       margin-bottom: 16px;
     }
 
-    .star-pick-btn {
-      background: none;
-      border: none;
-      cursor: pointer;
-      color: var(--amber);
-      transition: transform 0.2s ease;
-    }
-
-    .star-pick-btn:hover {
-      transform: scale(1.18);
-    }
-
     /* Scroll Reveal Animations */
     .reveal {
       opacity: 0;
@@ -1196,6 +1202,10 @@
         padding: 16px;
         border-right: none;
         border-bottom: 1px solid var(--border);
+      }
+      .cta-visual-bleed {
+        width: 50vw;
+        opacity: 0.85;
       }
     }
 
@@ -1234,7 +1244,18 @@
         border-top: 1px solid var(--border);
         padding-top: 24px;
       }
-      .cta-grid,
+      .cta-section {
+        min-height: auto;
+        padding: 80px 0 0;
+        flex-direction: column;
+      }
+      .cta-visual-bleed {
+        position: relative;
+        width: 100%;
+        max-width: 100%;
+        margin-top: 36px;
+        opacity: 1;
+      }
       .reviews-grid,
       .contact-grid {
         grid-template-columns: 1fr;
@@ -1258,7 +1279,6 @@
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
       <a href="#home" class="brand-logo" aria-label="TRUSTI Property Management Home">
-        <!-- Custom TRUSTI Roof & Bars Mark -->
         <svg width="42" height="38" viewBox="0 0 46 42" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M8 22V8L13 5V20L8 22Z" fill="#F59E0B"/>
           <path d="M15 19V3L20 6V17L15 19Z" fill="#84CC16"/>
@@ -1486,33 +1506,31 @@
       </div>
     </section>
 
-    <!-- Ready to Protect Your Property CTA -->
+    <!-- Ready to Protect Your Property CTA (Full-bleed right-edge architecture) -->
     <section class="cta-section">
       <div class="container">
-        <div class="cta-grid">
-          <div class="cta-content reveal">
-            <div class="eyebrow">
-              <span class="eyebrow-line"></span>
-            </div>
-            <h2>
-              <span data-i18n="ctaTitle1">Ready to protect</span><br />
-              <span class="serif-italic" data-i18n="ctaTitle2">your property?</span>
-            </h2>
-            <p data-i18n="ctaDesc">
-              Tell us about your property and we’ll put together a free rental estimate.
-            </p>
-            <a href="#contact" class="btn-navy">
-              <span data-i18n="ctaBtn">Get in touch</span>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </a>
+        <div class="cta-content reveal">
+          <div class="eyebrow">
+            <span class="eyebrow-line"></span>
           </div>
-          <div class="cta-visual reveal reveal-delay-1">
-            <img src="assets/cta-building.jpg" alt="Modern architectural building exterior" loading="lazy" />
-          </div>
+          <h2>
+            <span data-i18n="ctaTitle1">Ready to protect</span><br />
+            <span class="serif-italic" data-i18n="ctaTitle2">your property?</span>
+          </h2>
+          <p data-i18n="ctaDesc">
+            Tell us about your property and we’ll put together a free rental estimate.
+          </p>
+          <a href="#contact" class="btn-navy">
+            <span data-i18n="ctaBtn">Get in touch</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
         </div>
+      </div>
+      <div class="cta-visual-bleed reveal reveal-delay-1">
+        <img src="assets/cta-building.jpg" alt="Modern architectural building exterior" loading="lazy" />
       </div>
     </section>
 
@@ -1535,7 +1553,6 @@
             </p>
 
             <div class="google-rating-summary">
-              <!-- Official Multicolor Google G -->
               <svg width="36" height="36" viewBox="0 0 48 48">
                 <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
                 <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
