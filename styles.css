@@ -146,3 +146,196 @@
     min-height: 53px;
   }
 }
+
+
+/* Final polish: transparent logo, resilient navigation, and clean responsive media */
+.brand-logo,
+.brand-logo-footer {
+  background: transparent !important;
+  border: 0;
+  overflow: visible;
+}
+.brand-logo img,
+.brand-logo-footer img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: transparent;
+}
+.site-header {
+  position: relative;
+  z-index: 100;
+}
+.main-nav {
+  z-index: 110;
+}
+.menu-toggle {
+  cursor: pointer;
+  position: relative;
+  z-index: 120;
+  border-radius: 12px;
+}
+.menu-toggle:focus-visible,
+.main-nav a:focus-visible,
+.language-select:focus-visible,
+.button:focus-visible {
+  outline: 3px solid rgba(242,139,0,.55);
+  outline-offset: 3px;
+}
+.hero .button,
+.cta .button {
+  width: max-content;
+  max-width: 100%;
+  white-space: nowrap;
+  flex-wrap: nowrap;
+}
+.hero .button span,
+.cta .button span {
+  white-space: nowrap;
+}
+.cta-image img {
+  object-position: center 48%;
+}
+@media (max-width: 760px) {
+  body.menu-open {
+    overflow: hidden;
+  }
+  .site-header {
+    width: calc(100% - 36px);
+    min-height: 92px;
+    height: 92px;
+    justify-content: space-between;
+    background: rgba(247,244,240,.88);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+  .brand-logo {
+    width: 82px;
+    height: 82px;
+    flex: 0 0 82px;
+  }
+  .brand-logo img {
+    width: 82px;
+    height: 82px;
+    object-fit: contain;
+  }
+  .menu-toggle {
+    flex: 0 0 46px;
+    width: 46px;
+    min-width: 46px;
+    height: 46px;
+    margin-left: auto;
+  }
+  .menu-toggle span {
+    transition: transform .22s ease, width .22s ease;
+    transform-origin: center;
+  }
+  .menu-toggle[aria-expanded="true"] span:first-child {
+    transform: translateY(4px) rotate(45deg);
+  }
+  .menu-toggle[aria-expanded="true"] span:last-child {
+    transform: translateY(-4px) rotate(-45deg);
+  }
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: calc(100% - 2px);
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-height: min(72svh, 520px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: rgba(250,248,245,.98);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(17,29,49,.12);
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: 0 18px 45px rgba(24,30,42,.14);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
+  .main-nav.open {
+    display: flex;
+  }
+  .main-nav > a {
+    min-height: 46px;
+    width: 100%;
+    padding: 10px 8px;
+    border-bottom: 1px solid rgba(17,29,49,.07);
+    font-size: 15px;
+  }
+  .language-select-wrap {
+    margin: 12px 0 0;
+    align-self: flex-start;
+  }
+  .language-select {
+    min-height: 42px;
+    font-size: 13px;
+  }
+  .hero-image {
+    min-height: 570px;
+    height: min(720px, calc(100svh - 122px));
+    max-height: 760px;
+  }
+  .hero .button {
+    min-width: 0;
+    gap: 18px;
+    padding-inline: 22px;
+  }
+  .hero .button > span:first-child {
+    white-space: nowrap;
+  }
+  .cta {
+    min-height: 650px;
+  }
+  .cta-image {
+    height: 270px;
+  }
+  .cta-image img {
+    object-position: 55% center;
+  }
+  .footer-top {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+  .brand-logo-footer {
+    width: 126px;
+    height: 126px;
+    margin-bottom: 2px;
+  }
+  .footer-columns {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+  }
+  .footer-columns > div:last-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 390px) {
+  .site-header {
+    width: calc(100% - 28px);
+  }
+  .section-shell {
+    width: calc(100% - 28px);
+  }
+  .hero .button {
+    min-height: 54px;
+    padding-inline: 18px;
+    gap: 14px;
+    font-size: 13px;
+  }
+  .hero h1 {
+    font-size: clamp(37px, 10vw, 44px);
+  }
+  .footer {
+    padding-inline: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-toggle span {
+    transition: none;
+  }
+}

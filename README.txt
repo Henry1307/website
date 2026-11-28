@@ -1,25 +1,33 @@
-TRUSTI PROPERTY MANAGEMENT WEBSITE — MOBILE REFINED
+TRUSTI PROPERTY MANAGEMENT — COMPLETE WEBSITE PACKAGE
 
-Included:
-- index.html: complete website with EN/FR language dropdown
-- styles.css: original desktop styling plus refined mobile layout
-- script.js: mobile navigation, language switching, reveal animations and inquiry email action
-- assets/: website photographs and the exact supplied Trusti logo
+Files:
+- index.html — complete website markup
+- styles.css — desktop and mobile responsive styling
+- script.js — accessible mobile navigation, EN/FR selector, reveal animations, and email inquiry action
+- assets/ — all website photographs and the transparent Trusti logo
 
-Asset paths:
-The six architectural images use the .jpg filenames in assets/:
-contact-building.jpg, cta-building.jpg, hero-building.jpg,
-service-maintenance.jpg, service-marketing.jpg, service-rent.jpg.
-The logo is assets/trusti-logo.png.
+Brand assets:
+- assets/trusti-logo.png — transparent-background original Trusti logo for the light header (PNG)
+- assets/trusti-logo-footer.png — transparent footer version with a white wordmark for contrast on navy
+- assets/trusti-logo-original.png — original supplied logo artwork retained as a reference
 
-Mobile refinements:
-- Cleaner arrow icon (SVG, not emoji)
-- Improved mobile header and menu touch targets
-- More balanced hero image crop, text spacing and button sizing
-- Small-screen adjustments for narrow phones
-Desktop layout and styling are preserved.
+Photographs:
+- hero-building.jpg — hero section
+- service-marketing.jpg — marketing and screening card
+- service-rent.jpg — rent and reporting card
+- service-maintenance.jpg — maintenance and compliance card
+- cta-building.jpg — clean replacement architectural image (repaired)
+- contact-building.jpg — contact section
 
-Before publishing:
-1. Upload the complete assets folder with the website files.
-2. Replace social profile URLs and Google review URL with the real Trusti links.
-3. Connect the contact form to a form backend if you want direct form submissions.
+PUBLISHING:
+1. Upload index.html, styles.css, script.js, and the entire assets folder to the root of your GitHub repository.
+2. Keep the folder name exactly "assets".
+3. Ensure index.html is at the repository root for Vercel's static deployment.
+4. Replace social media URLs and Google review URL with the company's official profile URLs when available.
+
+NOTES:
+- The supplied logo is now transparent, so it no longer displays a white square in the navy footer.
+- The corrupted CTA photo was replaced with a clean architectural image already included in the website assets.
+- Mobile menu supports tap-to-open, tap-outside-to-close, Escape-to-close, and closes after a navigation link is selected.
+- The language selector switches all elements currently supplied with English/French translations.
+- Contact form opens the visitor's email app with the inquiry prefilled. A form backend is required for server-side submissions.
